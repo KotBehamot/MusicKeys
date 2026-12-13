@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 - Placeholder for upcoming changes.
 
+## 1.1.2 - 2026-12-13
+- Updated package icon (improved design). No functional changes.
+
 ## 1.1.1 - 2026-12-13
 - Added package icon (icon.png) to the NuGet package. No functional changes.
 
