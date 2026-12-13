@@ -11,6 +11,8 @@ on:
 jobs:
   pack-and-publish:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # enable GitHub OIDC token issuance for this job
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,5 +32,11 @@ jobs:
         run: |
           dotnet pack MusicKeys/MusicKeys.csproj -c Release -o out /p:ContinuousIntegrationBuild=true
 
-      - name: Publish to NuGet.org
-        run: dotnet nuget push out/*.nupkg --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: Krzysztof93
+
+      - name: Publish to NuGet.org (Trusted Publishing)
+        run: dotnet nuget push out/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

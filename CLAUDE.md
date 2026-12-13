@@ -103,8 +103,8 @@ No npm, Makefile, or other build system is used — only the .NET CLI.
 
 ### `publish-nuget.yml` — NuGet Publishing
 - **Triggers**: manual dispatch, push of a `v*` tag, or release creation.
-- **Steps**: checkout → setup .NET 8 → restore → build (Release) → pack with `ContinuousIntegrationBuild=true` → push to NuGet.org.
-- Requires the `NUGET_API_KEY` GitHub secret (stored in repository settings).
+- **Steps**: checkout → setup .NET 8 → restore → build (Release) → pack with `ContinuousIntegrationBuild=true` → `NuGet/login@v1` (OIDC) → push to NuGet.org.
+- Uses NuGet **Trusted Publishing**: the job requests a GitHub OIDC token (`permissions: id-token: write`) and `NuGet/login` exchanges it for a short-lived API key. No `NUGET_API_KEY` secret is needed; the trusted-publishing policy is configured on nuget.org for this repository and workflow.
 - `--skip-duplicate` flag makes the push idempotent.
 
 ---
