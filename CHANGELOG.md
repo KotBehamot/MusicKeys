@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## Unreleased
 - Placeholder for upcoming changes.
 
+## 1.1.3 - 2026-12-13
+- New package icon: piano keyboard with beamed eighth notes, 512x512 (source in `icon.svg`). No functional changes.
+
 ## 1.1.2 - 2026-12-13
 - Updated package icon (improved design). No functional changes.
 

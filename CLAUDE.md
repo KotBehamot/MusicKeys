@@ -7,7 +7,7 @@ This file provides context for AI assistants working on the MusicKeys repository
 **MusicKeys** is a lightweight .NET Standard 2.0 library that exposes a strongly-typed musical key enum (major/minor) with custom attributes and extension methods. It is published as a NuGet package.
 
 - **NuGet package**: `MusicKeys`
-- **Current version**: `1.1.0`
+- **Current version**: `1.1.3`
 - **License**: Apache-2.0
 - **Target framework**: .NET Standard 2.0 (compatible with .NET Framework 4.6.1+, .NET Core 2.0+, and .NET 5+)
 
